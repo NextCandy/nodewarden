@@ -747,8 +747,8 @@ export class StorageService {
   // 与 Vaultwarden 1.37.3（#7682）的修复保持一致。
   async revokeUserCredentialSessions(userId: string): Promise<void> {
     await Promise.all([
-      deleteStoredRefreshTokensByUserId(this.db, userId),
-      deleteStoredTrustedTokensByUserId(this.db, userId),
+      this.deleteRefreshTokensByUserId(userId),
+      this.deleteTrustedTwoFactorTokensByUserId(userId),
     ]);
   }
 
